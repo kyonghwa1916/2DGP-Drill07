@@ -2,6 +2,18 @@ import random
 
 from pico2d import *
 
+class grass:
+    def __init__(self):
+        self.image = load_image('grass.png')
+    pass
+
+    def draw(self):
+        self.image.draw(400, 30)
+        pass
+
+    def update(self):
+        pass
+
 class ball:
     def __init__(self):
         self.x = random.randint(100, 700)
