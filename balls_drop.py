@@ -1,3 +1,5 @@
+import random
+
 from pico2d import *
 
 class ball:
@@ -17,12 +19,20 @@ class boy:
         pass
 
 def handle_events():
-    pass
+    global running
+    evnts = get_events()
+    for event in evnts:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
+            running = False
 
 def update_world():
     pass
 
 def render_world():
+    clear_canvas()
+    update_canvas()
     pass
 
 
