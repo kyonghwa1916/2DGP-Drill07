@@ -1,5 +1,20 @@
 from pico2d import *
 
+class ball:
+    def __init__(self):
+        pass
+    def draw(self):
+        pass
+    def update(self):
+        pass
+
+class boy:
+    def __init__(self):
+        pass
+    def draw(self):
+        pass
+    def update(self):
+        pass
 
 def handle_events():
     pass
