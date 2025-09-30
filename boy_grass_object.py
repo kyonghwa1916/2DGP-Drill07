@@ -6,24 +6,34 @@ import random
 class Grass:
     def __init__(self):
         self.image = load_image('grass.png')
+    pass
+
     def draw(self):
         self.image.draw(400, 30)
+        pass
+
     def update(self):
         pass
+
 
 class Boy:
     def __init__(self):
         self.x = 400
         self.image = load_image('run_animation.png')
         self.frame = 0
+
     pass
+
     def draw(self):
-        self.image.clip_draw(self.frame*100, 0, 100, 100, self.x, 90)
+        self.image.clip_draw(self.frame * 100, 0, 100, 100, self.x, 90)
         pass
+
     def update(self):
-        self.x +=5
-        self.frame += (self.frame+1) % 8
+        self.x += 5
+        self.frame = (self.frame + 1) % 8
         pass
+
+
 def handle_events():
     global running
     events = get_events()
@@ -38,8 +48,8 @@ def reset_world():
     running = True
     global grass
     global boy
-    grass = Grass()
     boy = Boy()
+    grass = Grass() # Grass 도장을 이용해서 grass 객체 생성
     pass
 
 def update_world():
@@ -54,18 +64,15 @@ def render_world():
     update_canvas()
     pass
 
-
-
-
 open_canvas()
 
 reset_world()
 while running:
     handle_events()
-    #게임 로직
-    update_canvas()
-    #렌더링
+    # 게임 로직
+    update_world()
+    # 렌더링
     render_world()
     delay(0.05)
-close_canvas()
 
+close_canvas()
