@@ -34,6 +34,9 @@ def handle_events():
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             running = False
 
+def reset_world():
+    pass
+
 def update_world():
     pass
 
@@ -45,6 +48,7 @@ def render_world():
 
 running = True
 open_canvas()
+reset_world
 while running:
     handle_events()
     update_world()
