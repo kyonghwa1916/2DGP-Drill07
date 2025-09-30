@@ -20,10 +20,16 @@ class ball:
 
 class boy:
     def __init__(self):
-        pass
+        self.x = 100
+        self.y = 90
+        self.image = load_image('run_animation.png')
+        self.frame = 0
     def draw(self):
+        self.image.clip_draw(self.frame * 100, 0, 100, 100, self.x, 90)
         pass
     def update(self):
+        self.x += 5
+        self.frame = (self.frame + 1) % 8
         pass
 
 def handle_events():
