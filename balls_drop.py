@@ -18,17 +18,15 @@ class ball:
     def __init__(self):
         self.x = random.randint(100, 700)
         self.y = 599
-        if random.random()%2==0:
-            self.image = load_image('ball21x21.png')
-        else:
-            self.image = load_image('ball41x41.png')
+        image = random.choice(['ball21x21.png', 'ball41x41.png'])
+        self.image = load_image(image)
     def draw(self):
         self.image.draw(self.x, self.y)
         pass
 
     def update(self):
         if self.y > 75:
-            self.y -=5
+            self.y -= 5
         pass
 
 class Boy:
