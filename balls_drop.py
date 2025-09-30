@@ -4,7 +4,12 @@ from pico2d import *
 
 class ball:
     def __init__(self):
-        pass
+        self.x = random.random(100, 700)
+        self.y = 599
+        if random.random()%2==0:
+            self.image = load_image('ball21x21.png')
+        else:
+            self.image = load_image('ball41x41.png')
     def draw(self):
         pass
     def update(self):
