@@ -27,7 +27,7 @@ class ball:
 
     def update(self):
 
-        if self.y > 75:
+        if self.y > 65:
             self.y -= self.speed
         pass
 
@@ -59,12 +59,14 @@ def reset_world():
     global running
     running = True
     global world
-
-    world = [ball() for _ in range(20)]
-    boy = Boy()
-    world.append(boy)
+    world = []
     grass = Grass()
     world.append(grass)
+    balls = [ball() for _ in range(20)]
+    world.extend(balls)
+    boy = Boy()
+    world.append(boy)
+
 
 
 
