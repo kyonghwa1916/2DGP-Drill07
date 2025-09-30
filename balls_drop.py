@@ -18,7 +18,7 @@ class ball:
         self.y -=5
         pass
 
-class boy:
+class Boy:
     def __init__(self):
         self.x = 100
         self.y = 90
@@ -47,6 +47,8 @@ def reset_world():
     global world
 
     world = [ball() for _ in range(20)]
+    boy = Boy()
+    world.append(boy)
 
 
 
