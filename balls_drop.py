@@ -1,7 +1,18 @@
 from pico2d import *
 
-open_canvas()
 
+def handle_events():
+    pass
+
+def update_world():
+    pass
+
+def render_world():
+    pass
+
+
+running = True
+open_canvas()
 while running:
     handle_events()
     update_world()
