@@ -12,7 +12,9 @@ class ball:
             self.image = load_image('ball41x41.png')
     def draw(self):
         pass
+
     def update(self):
+        self.x -=5
         pass
 
 class boy:
