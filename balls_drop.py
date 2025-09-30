@@ -53,7 +53,8 @@ def reset_world():
 
 
 def update_world():
-    pass
+    for game_object in world:
+        game_object.update()
 
 def render_world():
     clear_canvas()
