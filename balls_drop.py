@@ -20,13 +20,15 @@ class ball:
         self.y = 599
         image = random.choice(['ball21x21.png', 'ball41x41.png'])
         self.image = load_image(image)
+        self.speed = random.randint(5, 20)
     def draw(self):
         self.image.draw(self.x, self.y)
         pass
 
     def update(self):
+
         if self.y > 75:
-            self.y -= 5
+            self.y -= self.speed
         pass
 
 class Boy:
