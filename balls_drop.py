@@ -41,8 +41,9 @@ class Boy:
         self.image.clip_draw(self.frame * 100, 0, 100, 100, self.x, 90)
         pass
     def update(self):
-        self.x += 5
-        self.frame = (self.frame + 1) % 8
+        if self.x <780:
+            self.x += 5
+            self.frame = (self.frame + 1) % 8
         pass
 
 def handle_events():
