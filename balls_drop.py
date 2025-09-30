@@ -2,7 +2,7 @@ import random
 
 from pico2d import *
 
-class grass:
+class Grass:
     def __init__(self):
         self.image = load_image('grass.png')
     pass
@@ -27,7 +27,8 @@ class ball:
         pass
 
     def update(self):
-        self.y -=5
+        if self.y > 75:
+            self.y -=5
         pass
 
 class Boy:
@@ -61,6 +62,8 @@ def reset_world():
     world = [ball() for _ in range(20)]
     boy = Boy()
     world.append(boy)
+    grass = Grass()
+    world.append(grass)
 
 
 
