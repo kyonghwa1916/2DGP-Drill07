@@ -4,17 +4,18 @@ from pico2d import *
 
 class ball:
     def __init__(self):
-        self.x = random.random(100, 700)
+        self.x = random.randint(100, 700)
         self.y = 599
         if random.random()%2==0:
             self.image = load_image('ball21x21.png')
         else:
             self.image = load_image('ball41x41.png')
     def draw(self):
+        self.image.draw(self.x, self.y)
         pass
 
     def update(self):
-        self.x -=5
+        self.y -=5
         pass
 
 class boy:
@@ -27,28 +28,35 @@ class boy:
 
 def handle_events():
     global running
-    evnts = get_events()
-    for event in evnts:
+    events = get_events()
+    for event in events:
         if event.type == SDL_QUIT:
             running = False
         elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
             running = False
 
 def reset_world():
-    pass
+    global running
+    running = True
+    global world
+
+    world = [ball() for _ in range(20)]
+
+
 
 def update_world():
     pass
 
 def render_world():
     clear_canvas()
+    for game_object in world:
+        game_object.draw()
     update_canvas()
     pass
 
 
-running = True
 open_canvas()
-reset_world
+reset_world()
 while running:
     handle_events()
     update_world()
